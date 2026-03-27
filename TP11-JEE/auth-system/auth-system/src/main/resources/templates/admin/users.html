@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Utilisateurs | Administration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background: #1e3c72;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            font-size: 20px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 12px 25px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar nav a:hover {
+            background: #2a5298;
+            border-left-color: #ffc107;
+            padding-left: 30px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .top-bar h1 {
+            color: #1e3c72;
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .btn-add {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .btn-add:hover {
+            background: #218838;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .badge-admin {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-manager {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .badge-user {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #333;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .btn-edit:hover {
+            background: #e0a800;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .status-active {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .status-locked {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>SECURE SPHERE</h2>
+    <nav>
+        <a href="/dashboard">Tableau de bord</a>
+        <a href="/profile">Mon profil</a>
+        <a href="/settings">Parametres</a>
+        <a href="/admin/users">Gestion utilisateurs</a>
+    </nav>
+</div>
+
+<div class="main-content">
+    <div class="top-bar">
+        <h1>Gestion des Utilisateurs</h1>
+        <a href="/logout" class="logout-btn">Deconnexion</a>
+    </div>
+
+    <div class="card">
+        <h2>Liste des utilisateurs</h2>
+        <button class="btn-add">Ajouter un utilisateur</button>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom d'utilisateur</th>
+                <th>Email</th>
+                <th>Roles</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>1</td>
+                <td>admin</td>
+                <td>admin@system.com</td>
+                <td>
+                    <span class="badge badge-admin">ROLE_ADMIN</span>
+                    <span class="badge badge-manager">ROLE_MANAGER</span>
+                    <span class="badge badge-user">ROLE_USER</span>
+                </td>
+                <td class="status-active">Actif</td>
+                <td>
+                    <button class="btn-edit">Modifier</button>
+                    <button class="btn-delete">Supprimer</button>
+                </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>manager</td>
+                <td>manager@system.com</td>
+                <td>
+                    <span class="badge badge-manager">ROLE_MANAGER</span>
+                    <span class="badge badge-user">ROLE_USER</span>
+                </td>
+                <td class="status-active">Actif</td>
+                <td>
+                    <button class="btn-edit">Modifier</button>
+                    <button class="btn-delete">Supprimer</button>
+                </td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>user</td>
+                <td>user@system.com</td>
+                <td>
+                    <span class="badge badge-user">ROLE_USER</span>
+                </td>
+                <td class="status-active">Actif</td>
+                <td>
+                    <button class="btn-edit">Modifier</button>
+                    <button class="btn-delete">Supprimer</button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <a href="/dashboard" class="back-link">Retour au tableau de bord</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil | Systeme Securise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+        }
+
+        .nav {
+            background: white;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .nav a {
+            color: #1e3c72;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 10px;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ffc107;
+            color: #1e3c72;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>Systeme de Gestion Securise</h1>
+</div>
+
+<div class="nav">
+    <a href="/">Accueil</a>
+    <a href="/login">Connexion</a>
+    <a href="/register">Inscription</a>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <h2>Bienvenue sur notre plateforme securisee</h2>
+        <p>Gerer vos acces et proteger vos donnees avec la meilleure technologie d'authentification</p>
+        <a href="/login" class="btn">Acceder a mon compte</a>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <h3>Authentification Securisee</h3>
+            <p>Mots de passes haches avec BCrypt et protection contre les attaques par force brute</p>
+        </div>
+        <div class="feature-card">
+            <h3>Gestion des Acces</h3>
+            <p>Controle d'acces base sur les roles avec des permissions granulaires</p>
+        </div>
+        <div class="feature-card">
+            <h3>Journalisation</h3>
+            <p>Suivi complet des connexions et des tentatives d'acces pour un audit complet</p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>&copy; 2024 Systeme de Gestion Securise. Tous droits reserves.</p>
+</div>
+</body>
+</html>

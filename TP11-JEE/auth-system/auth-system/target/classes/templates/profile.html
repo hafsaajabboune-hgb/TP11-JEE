@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil | Systeme Securise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background: #1e3c72;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            font-size: 20px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 12px 25px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar nav a:hover {
+            background: #2a5298;
+            border-left-color: #ffc107;
+            padding-left: 30px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .top-bar h1 {
+            color: #1e3c72;
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: #1e3c72;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+
+        .profile-info h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #666;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .info-item .value {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .btn-edit {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-edit:hover {
+            background: #2a5298;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>SECURE SPHERE</h2>
+    <nav>
+        <a href="/dashboard">Tableau de bord</a>
+        <a href="/profile">Mon profil</a>
+        <a href="/settings">Parametres</a>
+    </nav>
+</div>
+
+<div class="main-content">
+    <div class="top-bar">
+        <h1>Mon Profil</h1>
+        <a href="/logout" class="logout-btn">Deconnexion</a>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="avatar">U</div>
+            <div class="profile-info">
+                <h2 th:text="${#authentication.name}">username</h2>
+                <p>Membre depuis <span th:text="${#dates.format(#dates.createNow(), 'dd/MM/yyyy')}">date</span></p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <label>Nom d'utilisateur</label>
+                <div class="value" th:text="${#authentication.name}">username</div>
+            </div>
+            <div class="info-item">
+                <label>Email</label>
+                <div class="value">utilisateur@exemple.com</div>
+            </div>
+            <div class="info-item">
+                <label>Roles</label>
+                <div class="value" th:text="${#authentication.authorities}">ROLE_USER</div>
+            </div>
+            <div class="info-item">
+                <label>Statut du compte</label>
+                <div class="value" style="color: #28a745;">Actif</div>
+            </div>
+        </div>
+
+        <button class="btn-edit">Modifier mon profil</button>
+        <br>
+        <a href="/dashboard" class="back-link">Retour au tableau de bord</a>
+    </div>
+</div>
+</body>
+</html>
